@@ -22,7 +22,6 @@
     model: "gemini-3.5-flash-lite",
     orgName: "องค์กรของเรา (IT Helpdesk)",
     itAdmin: "วรัญญา มรรคาเขต",
-    itHours: "จันทร์ - ศุกร์ เวลา 08:30 - 17:30 น.",
   };
 
   const chatContainer = document.getElementById("chatContainer");
@@ -91,7 +90,6 @@
 
     const items = [
       { label: "แอดมิน / ผู้ดูแลระบบ IT", value: config.itAdmin || DEFAULT_CONFIG.itAdmin },
-      { label: "เวลาทำการ", value: config.itHours || DEFAULT_CONFIG.itHours },
     ];
     contactDetails.innerHTML = items
       .map(
@@ -197,7 +195,6 @@
       model: document.getElementById("cfgModel").value.trim() || "gemini-3.5-flash-lite",
       orgName: document.getElementById("cfgOrgName").value.trim() || DEFAULT_CONFIG.orgName,
       itAdmin: document.getElementById("cfgItAdmin").value.trim() || DEFAULT_CONFIG.itAdmin,
-      itHours: DEFAULT_CONFIG.itHours,
     });
     closeSettingsModal();
     renderMessages();
