@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>สถิติการใช้งาน IT Support Chatbot</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="stats-page">
+    <div class="stats-header">
+      <div>
+        <h1>📊 สถิติการช่วยเหลือ (IT Support Feedback)</h1>
+        <p style="color: var(--text-secondary); font-size: 14px;">สรุปผลการประเมินความพึงพอใจและการแก้ปัญหาที่บันทึกในอุปกรณ์นี้</p>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button id="themeToggleBtn" class="btn-icon" title="สลับโหมดสี">🌙</button>
+        <button id="clearStatsBtn" class="btn btn-outline">🗑️ ล้างสถิติ</button>
+        <a href="index.html" class="btn btn-primary">← กลับหน้าแชต</a>
+      </div>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">จำนวนการประเมินทั้งหมด</div>
+        <div class="kpi-value" id="kpiTotal">0</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">ช่วยแก้ปัญหาได้</div>
+        <div class="kpi-value" style="color: var(--success);" id="kpiHelpful">0</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">ยังแก้ไม่ได้</div>
+        <div class="kpi-value" style="color: var(--danger);" id="kpiNotHelpful">0</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">อัตราความสำเร็จ</div>
+        <div class="kpi-value" id="kpiRate">0%</div>
+      </div>
+    </div>
+
+    <div class="table-card">
+      <table>
+        <thead>
+          <tr>
+            <th>วัน-เวลา</th>
+            <th>คำถามจากผู้ใช้</th>
+            <th>ผลประเมิน</th>
+          </tr>
+        </thead>
+        <tbody id="feedbackTableBody">
+          <tr><td colspan="3" style="text-align:center;">กำลังโหลดข้อมูล...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <script src="js/stats.js"></script>
+</body>
+</html>

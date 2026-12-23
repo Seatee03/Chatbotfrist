@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IT Support Chatbot - องค์กร</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="app-layout">
+    <div id="sidebarOverlay" class="sidebar-overlay"></div>
+
+    <!-- Sidebar -->
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-header">
+        <div class="brand-box">
+          <div class="brand-logo">IT</div>
+          <div class="brand-text">
+            <h1 id="orgNameTitle">IT Helpdesk</h1>
+            <p>ผู้ช่วยแก้ปัญหาไอที 24 ชม.</p>
+          </div>
+        </div>
+        <button id="closeSidebarBtn" class="btn-icon mobile-menu-btn" aria-label="ปิดเมนู">✕</button>
+      </div>
+
+      <button id="newChatBtn" class="btn btn-primary">+ เริ่มสนทนาใหม่</button>
+
+      <div>
+        <div class="sidebar-section-title">หมวดหมู่ปัญหายอดฮิต</div>
+      </div>
+      <div class="category-list">
+        <button class="category-btn" data-prompt="อินเทอร์เน็ตหรือ Wi-Fi องค์กรเชื่อมต่อไม่ได้ ควรตรวจสอบและแก้ไขอย่างไร?">
+          <span>🌐</span>
+          <span>Wi-Fi / เครือข่าย / VPN</span>
+        </button>
+        <button class="category-btn" data-prompt="เครื่องพิมพ์ (Printer) สั่งพิมพ์แล้วไม่ออก หรือค้างในคิวงาน ต้องแก้ไขอย่างไร?">
+          <span>🖨️</span>
+          <span>เครื่องพิมพ์ / Scanner</span>
+        </button>
+        <button class="category-btn" data-prompt="คอมพิวเตอร์ Windows ทำงานช้ามาก หรือค้างบ่อย มีวิธีตรวจสอบและแก้ไขเบื้องต้นอย่างไร?">
+          <span>💻</span>
+          <span>Windows / เครื่องช้า / จอฟ้า</span>
+        </button>
+        <button class="category-btn" data-prompt="ส่งหรือรับอีเมลองค์กรไม่ได้ (Outlook / Webmail) ควรเช็คอะไรบ้าง?">
+          <span>📧</span>
+          <span>Email / Microsoft 365</span>
+        </button>
+        <button class="category-btn" data-prompt="ได้รับอีเมลน่าสงสัยหรือสงสัยว่าติดไวรัส/มัลแวร์ ควรปฏิบัติตัวอย่างไรทันที?">
+          <span>🛡️</span>
+          <span>ความปลอดภัยไซเบอร์ / ไวรัส</span>
+        </button>
+      </div>
+
+      <div class="sidebar-footer">
+        <button id="openSettingsBtn" class="btn btn-outline">⚙️ ตั้งค่า Gemini API Key</button>
+        <button id="openContactBtn" class="btn btn-outline">📞 ติดต่อทีม IT องค์กร</button>
+        <a href="stats.html" class="btn btn-outline">📊 สถิติการแก้ปัญหา</a>
+      </div>
+    </aside>
+
+    <!-- Main Chat Area -->
+    <main class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="openSidebarBtn" class="btn-icon mobile-menu-btn" aria-label="เปิดเมนู">☰</button>
+          <strong id="topbarTitle">IT Support Chatbot</strong>
+          <span class="status-badge"><span class="status-dot"></span> พร้อมช่วยเหลือด้าน IT</span>
+        </div>
+        <div class="topbar-actions">
+          <button id="topbarSettingsBtn" class="btn-icon" title="ตั้งค่า API Key & องค์กร">⚙️</button>
+          <button id="themeToggleBtn" class="btn-icon" title="สลับโหมดสี (Light/Dark)">🌙</button>
+          <button id="topbarContactBtn" class="btn btn-outline">ติดต่อ IT</button>
+        </div>
+      </header>
+
+      <section id="chatScroll" class="chat-scroll">
+        <div id="chatContainer" class="chat-container">
+          <!-- Messages rendered here -->
+        </div>
+      </section>
+
+      <footer class="composer-wrap">
+        <div class="composer-inner">
+          <div id="imageStaging" class="image-staging">
+            <img id="stagedPreviewImg" src="" alt="ตัวอย่างรูปหน้าจอ Error" />
+            <div id="stagedImageName" class="image-staging-info"></div>
+            <button id="removeImageBtn" class="btn-icon" title="ลบรูปภาพ">✕</button>
+          </div>
+
+          <form id="chatForm" class="composer-box">
+            <input type="file" id="imageInput" accept="image/png,image/jpeg,image/webp" hidden />
+            <button type="button" id="attachBtn" class="btn-icon" title="แนบรูปภาพหน้าจอ Error (PNG/JPG/WebP)">📎</button>
+            <textarea
+              id="messageInput"
+              rows="1"
+              placeholder="พิมพ์ปัญหา IT หรือคอมพิวเตอร์ที่พบ... (วางรูปหน้าจอ Error ได้เลย)"
+            ></textarea>
+            <button type="submit" id="sendBtn" class="btn btn-primary">ส่ง</button>
+          </form>
+
+          <div class="composer-hint">
+            <span>รองรับการแนบหรือวาง (Ctrl+V) รูปหน้าจอ Error ไม่เกิน 5 MB</span>
+            <span>Enter เพื่อส่ง • Shift+Enter เพื่อขึ้นบรรทัดใหม่</span>
+          </div>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <!-- IT Contact Modal -->
+  <div id="contactModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="contactModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="contactModalTitle">📞 ช่องทางติดต่อทีม IT องค์กร</h2>
+        <button id="closeContactBtn" class="btn-icon" aria-label="ปิด">✕</button>
+      </div>
+      <div class="contact-list" id="contactDetails"></div>
+      <button id="closeContactFooterBtn" class="btn btn-primary" style="width:100%;">ปิดหน้าต่าง</button>
+    </div>
+  </div>
+
+  <!-- Settings Modal (API Key & Org Config) -->
+  <div id="settingsModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="settingsModalTitle">⚙️ ตั้งค่าระบบ (บันทึกในเบราว์เซอร์)</h2>
+        <button id="closeSettingsBtn" class="btn-icon" aria-label="ปิด">✕</button>
+      </div>
+      <form id="settingsForm" class="contact-list">
+        <div class="contact-item">
+          <label for="cfgApiKey" style="display:block;font-size:12px;font-weight:700;margin-bottom:4px;">Gemini API Key *</label>
+          <input id="cfgApiKey" type="password" placeholder="AIza..." style="width:100%;padding:8px;border:1px solid var(--border);border-radius:6px;background:var(--bg-surface);color:var(--text-primary);" />
+        </div>
+        <div class="contact-item">
+          <label for="cfgModel" style="display:block;font-size:12px;font-weight:700;margin-bottom:4px;">Gemini Model</label>
+          <input id="cfgModel" type="text" value="gemini-2.5-flash" style="width:100%;padding:8px;border:1px solid var(--border);border-radius:6px;background:var(--bg-surface);color:var(--text-primary);" />
+        </div>
+        <div class="contact-item">
+          <label for="cfgOrgName" style="display:block;font-size:12px;font-weight:700;margin-bottom:4px;">ชื่อองค์กร</label>
+          <input id="cfgOrgName" type="text" style="width:100%;padding:8px;border:1px solid var(--border);border-radius:6px;background:var(--bg-surface);color:var(--text-primary);" />
+        </div>
+        <div class="contact-item">
+          <label for="cfgItPhone" style="display:block;font-size:12px;font-weight:700;margin-bottom:4px;">เบอร์ติดต่อทีม IT</label>
+          <input id="cfgItPhone" type="text" style="width:100%;padding:8px;border:1px solid var(--border);border-radius:6px;background:var(--bg-surface);color:var(--text-primary);" />
+        </div>
+        <div class="contact-item">
+          <label for="cfgItEmail" style="display:block;font-size:12px;font-weight:700;margin-bottom:4px;">อีเมลทีม IT</label>
+          <input id="cfgItEmail" type="email" style="width:100%;padding:8px;border:1px solid var(--border);border-radius:6px;background:var(--bg-surface);color:var(--text-primary);" />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">บันทึกการตั้งค่า</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/chat.js"></script>
+</body>
+</html>
