@@ -21,8 +21,7 @@
     apiKey: "",
     model: "gemini-3.5-flash-lite",
     orgName: "องค์กรของเรา (IT Helpdesk)",
-    itPhone: "ต่อ 1234 (02-000-0000)",
-    itEmail: "it-support@organization.local",
+    itAdmin: "วรัญญา มรรคาเขต",
     itHours: "จันทร์ - ศุกร์ เวลา 08:30 - 17:30 น.",
   };
 
@@ -91,9 +90,8 @@
     topbarTitle.textContent = `${config.orgName || DEFAULT_CONFIG.orgName} — IT Chatbot`;
 
     const items = [
-      { label: "โทรศัพท์ภายใน / Call Center", value: config.itPhone || "-" },
-      { label: "อีเมล IT Helpdesk", value: config.itEmail || "-" },
-      { label: "เวลาทำการ", value: config.itHours || "-" },
+      { label: "แอดมิน / ผู้ดูแลระบบ IT", value: config.itAdmin || DEFAULT_CONFIG.itAdmin },
+      { label: "เวลาทำการ", value: config.itHours || DEFAULT_CONFIG.itHours },
     ];
     contactDetails.innerHTML = items
       .map(
@@ -105,8 +103,7 @@
     document.getElementById("cfgApiKey").value = config.apiKey || "";
     document.getElementById("cfgModel").value = config.model || "gemini-3.5-flash-lite";
     document.getElementById("cfgOrgName").value = config.orgName || "";
-    document.getElementById("cfgItPhone").value = config.itPhone || "";
-    document.getElementById("cfgItEmail").value = config.itEmail || "";
+    document.getElementById("cfgItAdmin").value = config.itAdmin || DEFAULT_CONFIG.itAdmin;
   }
 
   function loadHistory() {
@@ -195,11 +192,11 @@
   settingsForm.addEventListener("submit", (e) => {
     e.preventDefault();
     saveConfig({
+      proxyUrl: config.proxyUrl || "",
       apiKey: document.getElementById("cfgApiKey").value.trim(),
       model: document.getElementById("cfgModel").value.trim() || "gemini-3.5-flash-lite",
       orgName: document.getElementById("cfgOrgName").value.trim() || DEFAULT_CONFIG.orgName,
-      itPhone: document.getElementById("cfgItPhone").value.trim() || DEFAULT_CONFIG.itPhone,
-      itEmail: document.getElementById("cfgItEmail").value.trim() || DEFAULT_CONFIG.itEmail,
+      itAdmin: document.getElementById("cfgItAdmin").value.trim() || DEFAULT_CONFIG.itAdmin,
       itHours: DEFAULT_CONFIG.itHours,
     });
     closeSettingsModal();
