@@ -17,7 +17,7 @@
    - หากผู้ใช้แนบรูปภาพหน้าจอ Error มาด้วย ให้วิเคราะห์ข้อความ Error หรืออาการที่เห็นในภาพ และแนะนำวิธีแก้ไขที่ตรงจุด`;
 
   const DEFAULT_CONFIG = {
-    proxyUrl: "",
+    proxyUrl: "https://it-helpdesk.firdausphone0358.workers.dev",
     apiKey: "",
     model: "gemini-3.5-flash-lite",
     orgName: "องค์กรของเรา (IT Helpdesk)",
@@ -69,6 +69,9 @@
     try {
       const raw = localStorage.getItem(STORAGE_CONFIG_KEY);
       const parsed = raw ? { ...DEFAULT_CONFIG, ...JSON.parse(raw) } : { ...DEFAULT_CONFIG };
+      if (!parsed.proxyUrl) {
+        parsed.proxyUrl = DEFAULT_CONFIG.proxyUrl;
+      }
       if (!parsed.model || parsed.model === "gemini-2.5-flash") {
         parsed.model = DEFAULT_CONFIG.model;
       }
