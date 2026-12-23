@@ -17,6 +17,7 @@
    - หากผู้ใช้แนบรูปภาพหน้าจอ Error มาด้วย ให้วิเคราะห์ข้อความ Error หรืออาการที่เห็นในภาพ และแนะนำวิธีแก้ไขที่ตรงจุด`;
 
   const DEFAULT_CONFIG = {
+    proxyUrl: "",
     apiKey: "",
     model: "gemini-3.5-flash-lite",
     orgName: "องค์กรของเรา (IT Helpdesk)",
@@ -312,7 +313,8 @@
   }
 
   function renderWelcome() {
-    const apiWarning = !config.apiKey
+    const needsSetup = !config.proxyUrl && !config.apiKey;
+    const apiWarning = needsSetup
       ? `<div style="background:var(--warning-bg);color:var(--warning);padding:10px 14px;border-radius:10px;font-size:13px;font-weight:600;margin-bottom:16px;">
            ⚠️ กรุณากดปุ่ม <strong>⚙️ ตั้งค่า Gemini API Key</strong> ด้านซ้ายหรือมุมขวาบน เพื่อใส่ API Key ก่อนเริ่มใช้งาน
          </div>`
@@ -557,19 +559,29 @@
     }
     contents.push({ role: "user", parts: currentParts });
 
-    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(
-      config.model || "gemini-3.5-flash-lite"
-    )}:generateContent?key=${encodeURIComponent(config.apiKey)}`;
+    const modelName = config.model || "gemini-3.5-flash-lite";
+    const geminiPayload = {
+      systemInstruction: { parts: [{ text: SYSTEM_INSTRUCTION }] },
+      contents,
+      generationConfig: { temperature: 0.35 },
+    };
 
-    const res = await fetch(endpoint, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        systemInstruction: { parts: [{ text: SYSTEM_INSTRUCTION }] },
-        contents,
-        generationConfig: { temperature: 0.35 },
-      }),
-    });
+    const res = config.proxyUrl
+      ? await fetch(config.proxyUrl, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ model: modelName, payload: geminiPayload }),
+        })
+      : await fetch(
+          `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(
+            modelName
+          )}:generateContent?key=${encodeURIComponent(config.apiKey)}`,
+          {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(geminiPayload),
+          }
+        );
 
     const data = await res.json();
     if (!res.ok) {
@@ -581,7 +593,7 @@
 
   async function sendMessage(overrideText = null) {
     if (isSending) return;
-    if (!config.apiKey) {
+    if (!config.proxyUrl && !config.apiKey) {
       openSettingsModal();
       return;
     }
