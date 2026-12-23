@@ -18,7 +18,7 @@
 
   const DEFAULT_CONFIG = {
     apiKey: "",
-    model: "gemini-2.5-flash",
+    model: "gemini-3.5-flash-lite",
     orgName: "องค์กรของเรา (IT Helpdesk)",
     itPhone: "ต่อ 1234 (02-000-0000)",
     itEmail: "it-support@organization.local",
@@ -69,7 +69,11 @@
   function loadConfig() {
     try {
       const raw = localStorage.getItem(STORAGE_CONFIG_KEY);
-      return raw ? { ...DEFAULT_CONFIG, ...JSON.parse(raw) } : { ...DEFAULT_CONFIG };
+      const parsed = raw ? { ...DEFAULT_CONFIG, ...JSON.parse(raw) } : { ...DEFAULT_CONFIG };
+      if (!parsed.model || parsed.model === "gemini-2.5-flash") {
+        parsed.model = DEFAULT_CONFIG.model;
+      }
+      return parsed;
     } catch {
       return { ...DEFAULT_CONFIG };
     }
@@ -98,7 +102,7 @@
       .join("");
 
     document.getElementById("cfgApiKey").value = config.apiKey || "";
-    document.getElementById("cfgModel").value = config.model || "gemini-2.5-flash";
+    document.getElementById("cfgModel").value = config.model || "gemini-3.5-flash-lite";
     document.getElementById("cfgOrgName").value = config.orgName || "";
     document.getElementById("cfgItPhone").value = config.itPhone || "";
     document.getElementById("cfgItEmail").value = config.itEmail || "";
@@ -191,7 +195,7 @@
     e.preventDefault();
     saveConfig({
       apiKey: document.getElementById("cfgApiKey").value.trim(),
-      model: document.getElementById("cfgModel").value.trim() || "gemini-2.5-flash",
+      model: document.getElementById("cfgModel").value.trim() || "gemini-3.5-flash-lite",
       orgName: document.getElementById("cfgOrgName").value.trim() || DEFAULT_CONFIG.orgName,
       itPhone: document.getElementById("cfgItPhone").value.trim() || DEFAULT_CONFIG.itPhone,
       itEmail: document.getElementById("cfgItEmail").value.trim() || DEFAULT_CONFIG.itEmail,
@@ -554,7 +558,7 @@
     contents.push({ role: "user", parts: currentParts });
 
     const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(
-      config.model || "gemini-2.5-flash"
+      config.model || "gemini-3.5-flash-lite"
     )}:generateContent?key=${encodeURIComponent(config.apiKey)}`;
 
     const res = await fetch(endpoint, {
